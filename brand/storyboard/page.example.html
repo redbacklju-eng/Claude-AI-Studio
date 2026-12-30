@@ -1,0 +1,115 @@
+<!-- 스토리보드 페이지 예시. 체험용 샘플(00_체험용-샘플)을 편집했다고 가정한 내용이다.
+     새 영상마다 이 파일을 복사해 머리말과 구간(article.beat)만 바꾸고, 맨 끝에 review-kit.html 내용을 그대로 붙인다.
+     클립은 storyboard-clips/, 요소 썸네일은 brand-refs/ 에 함께 올린다. 색 토큰(:root)은 브랜드 포인트 컬러에 맞춰 바꿔도 된다. -->
+<meta charset="utf-8">
+<title>스토리보드 예시</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #F4F4F2; --surface: #FFFFFF; --fg: #16161A; --muted: #6C6C74; --line: #DDDDE2;
+  --accent: #2F62D8; --mark: #2F62D8; --mark-ink: #FFFFFF; --tag-bg: rgba(22,22,26,.06); --edit: #C2571B;
+  --sans: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0C0C0F; --surface: #17171C; --fg: #F1F1F4; --muted: #9B9BA6; --line: #2B2B33;
+  --accent: #7FA2FF; --mark: #7FA2FF; --mark-ink: #0C0C0F; --tag-bg: rgba(255,255,255,.07); --edit: #F08A4B; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+.page { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; margin-bottom: 22px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; }
+h1 em { font-style: normal; color: var(--accent); }
+.how { margin: 0; color: var(--muted); max-width: 62ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.whole video { width: 170px; aspect-ratio: 9/16; border-radius: 12px; background: #000; display: block; }
+.whole figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px; }
+
+.beats { display: flex; flex-direction: column; gap: 16px; }
+article.beat { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+article.beat video { width: 190px; aspect-ratio: 9/16; border-radius: 10px; background: #000; display: block; }
+.info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.bnum { font-family: var(--mono); font-size: 13px; background: var(--mark); color: var(--mark-ink); border-radius: 6px; padding: 1px 8px; }
+.info h2 { font-size: 19px; margin: 0; line-height: 1.3; }
+.tc { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.said { margin: 0; font-size: 16px; font-weight: 600; border-left: 3px solid var(--mark); padding-left: 10px; }
+dl { margin: 0; display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 6px 12px; font-size: 14px; }
+dt { color: var(--muted); font-size: 12px; padding-top: 2px; }
+dd { margin: 0; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--tag-bg); margin-right: 4px; }
+.warn { color: var(--edit); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .top { grid-template-columns: 1fr; }
+  article.beat { grid-template-columns: 1fr; }
+  article.beat video { width: 100%; max-width: 260px; margin: 0 auto; }
+  .tc { margin-left: 0; width: 100%; }
+}
+</style>
+
+<main class="page">
+  <section class="top">
+    <div>
+      <div class="kicker">00_체험용-샘플 · v001 초안 · 1차 검토</div>
+      <h1>체험용 샘플 <em>4개 구간</em></h1>
+      <p class="how">구간마다 클립을 보고 확정 또는 수정을 눌러 주세요. 바꾸고 싶은 화면·줌·효과음은 '브랜드 요소로 고르기'에서 고르고, 고를 수 없는 건 메모에 적어 주세요. 고르거나 메모를 쓰면 자동으로 수정이 됩니다.</p>
+      <div class="stats"><span>13.7초 · 412프레임</span><span>1080×1920 · 30fps</span><span>-13.4 LUFS</span><span>잘라 낸 실수 1곳</span></div>
+    </div>
+    <figure class="whole" style="margin:0"><video src="storyboard-clips/full.mp4" controls playsinline preload="metadata"></video><figcaption>전체 이어 보기</figcaption></figure>
+  </section>
+
+  <div class="beats" data-round="1">
+    <article class="beat" data-current="t-">
+      <video src="storyboard-clips/beat1.mp4" controls playsinline preload="metadata"></video>
+      <div class="info">
+        <div class="head"><span class="bnum">1</span><h2>이유</h2><span class="tc">0:00.0–0:05.0 · f0–149</span></div>
+        <p class="said">책상이 자꾸 지저분해지는 이유, 물건이 많아서가 아니에요. 제자리가 없어서 그래요.</p>
+        <dl>
+          <dt>화면</dt><dd>"제자리"를 말하는 순간에 강조</dd>
+          <dt>효과음</dt><dd>강조에 <span class="tag">point</span></dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="beat" data-current="">
+      <video src="storyboard-clips/beat2.mp4" controls playsinline preload="metadata"></video>
+      <div class="info">
+        <div class="head"><span class="bnum">2</span><h2>하루 5분</h2><span class="tc">0:05.0–0:07.6 · f149–229</span></div>
+        <p class="said">그래서 저는 하루에 딱 5분만 정리해요.</p>
+        <dl>
+          <dt>컷</dt><dd>앞의 실수 테이크("정리.. 아, 발음이 꼬였네. 다시 말할게요")를 잘라 내고 다시 말한 테이크를 씀</dd>
+          <dt>화면</dt><dd>"5분"을 크게</dd>
+          <dt>효과음</dt><dd>숫자 등장에 <span class="tag">enter</span></dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="beat" data-current="">
+      <video src="storyboard-clips/beat3.mp4" controls playsinline preload="metadata"></video>
+      <div class="info">
+        <div class="head"><span class="bnum">3</span><h2>방법 두 가지</h2><span class="tc">0:07.6–0:11.5 · f229–344</span></div>
+        <p class="said">안 쓰는 건 서랍에 넣고, 매일 쓰는 것만 손 닿는 곳에 둬요.</p>
+        <dl>
+          <dt>화면</dt><dd>말하는 순간에 목록이 하나씩 쌓임: 서랍 / 손 닿는 곳</dd>
+          <dt>효과음</dt><dd>목록 한 줄마다 <span class="tag">tap</span></dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="beat" data-current="">
+      <video src="storyboard-clips/beat4.mp4" controls playsinline preload="metadata"></video>
+      <div class="info">
+        <div class="head"><span class="bnum">4</span><h2>마무리</h2><span class="tc">0:11.5–0:13.7 · f344–412</span></div>
+        <p class="said">오늘 저녁에 딱 5분만 해 보세요.</p>
+        <dl>
+          <dt>화면</dt><dd>자막만, 마지막 프레임 0.5초 유지</dd>
+          <dt>효과음</dt><dd>없음</dd>
+          <dt>메모</dt><dd class="warn">엔딩 방식이 브랜드 시트에 아직 없어서 가장 단순하게 끝냈습니다</dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</main>

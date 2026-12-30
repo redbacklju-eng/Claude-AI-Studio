@@ -1,0 +1,4 @@
+earshot_tag=v1.0.0
+node=24.24.0
+ffmpeg=9.1
+whisper_cpp=1.9.6

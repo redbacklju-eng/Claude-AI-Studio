@@ -1,0 +1,5 @@
+{
+ "notes": "사용자 취향 기록. 결과물을 보고 '효과음 별로'면 그 영상 data/sfx-picks.json의 소리를 disliked에, '좋았다'면 liked에 넣는다. file은 SFX/ 기준 경로(sfx-picks.json의 from), role, note, date를 함께 적는다. sfx-pick.py가 disliked와 거의 같은 소리를 빼고, liked와 비슷한 소리를 우대한다.",
+ "liked": [],
+ "disliked": []
+}

@@ -1,0 +1,26 @@
+{
+  "name": "video-work",
+  "private": true,
+  "description": "One video's Remotion project (<video>/02_Work). node_modules links to installation/remotion; never npm install here.",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render",
+    "check": "tsc --noEmit",
+    "transcribe": "node ../../installation/scripts/transcribe.mjs",
+    "hyperframes": "../../installation/hyperframes/node_modules/.bin/hyperframes"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/web": "0.0.369",
+    "typescript": "7.0.2"
+  }
+}

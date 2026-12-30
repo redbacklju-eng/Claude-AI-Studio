@@ -1,0 +1,5 @@
+{
+ "notes": "효과음 역할 정의 (BRAND.md '효과음'). 3단계 브랜드 시트에서 채운다. 역할마다 '이런 느낌의 소리'를 영어 설명(want, earshot이 알아듣는 말)으로 적고, installation/scripts/sfx-pick.py가 영상마다 SFX/catalog.json 전체에서 순위를 매겨 상위 후보 중 n개를 뽑는다. names: 파일 이름에 이 말이 있으면 우대(정규식), requireNames: 이름이 맞는 파일만, exclude: 이름에 이 말이 있으면 제외(earshot은 비슷한 결의 다른 소리를 헷갈리므로 이름과 함께 쓴다). make 역할은 길이·방향·박자를 화면에 맞춰야 하거나 단순한 소리라 earshot 뱅크로 만든다(installation/scripts/earshot.sh sfx list). vol은 최고점 -1 dBFS로 맞춘 파일의 재생 볼륨. 예시 한 줄: \"point\": {\"use\": \"포인트 짚기\", \"n\": 4, \"vol\": 0.32, \"want\": [\"a bright glass ting\", \"a soft clean pop\"], \"dur\": [0.08, 0.9], \"maxAttackMs\": 25, \"names\": [\"glass_\"], \"exclude\": [\"heavy\"]}",
+ "defaults": {"kinds": ["sfx"], "pool": 10, "minZ": 2.5, "preferReal": 0.6, "avoid": ["an 8-bit video game sound effect", "a laser zap", "a retro arcade blip", "a harsh electronic buzzer"]},
+ "roles": {}
+}

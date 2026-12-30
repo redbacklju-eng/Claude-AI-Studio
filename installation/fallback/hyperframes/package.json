@@ -1,0 +1,15 @@
+{
+  "name": "ai-video-editor-hyperframes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shared HyperFrames toolchain for AI Video Editor",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.28"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

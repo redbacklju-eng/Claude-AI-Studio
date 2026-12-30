@@ -1,0 +1,21 @@
+# 설치물 (bash installation/setup.sh로 다시 생김)
+node_modules/
+.venv/
+__pycache__/
+/installation/whisper/
+/installation/earshot/
+/installation/bin/
+/installation/hyperframes/
+/installation/remotion/package*.json
+/installation/python/
+/installation/paths.json
+/installation/설치기록.md
+/installation/setup.log
+/installation/.selftest*
+
+# 영상 폴더: 다시 만들 수 있는 큰 파일
+02_Work/tmp/
+02_Work/public/recordings/
+02_Work/public/matte/
+02_Work/public/*.woff2
+02_Work/node_modules

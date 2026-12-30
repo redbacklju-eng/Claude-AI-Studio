@@ -1,0 +1,249 @@
+<!-- 스토리보드 검토 키트. 스토리보드 페이지(page.example.html 형식) 맨 끝에 이 내용을 그대로 붙이고,
+     Artifact로 올릴 때 capabilities {db:{}, user:{}} 를 준다.
+
+     페이지가 갖춰야 할 것
+     - <div class="beats" data-round="1"> 안에 구간마다 <article class="beat" data-current="키 키">
+       그 안에 .bnum(구간 번호), h2(제목), .info(버튼이 붙을 자리). data-current는 지금 쓰인 요소 키(→ '현재' 표시).
+     - :root 색 토큰 --bg --surface --fg --muted --line --accent --mark --mark-ink --tag-bg --edit --mono
+
+     요소 목록(ELEMENTS)은 브랜드 시트(brand/BRAND.md)와 함께 관리한다. 화면·모션 요소가 확정될 때마다 한 줄씩 넣고,
+     썸네일은 brand/references/NN-*.jpg 를 가로 180px로 줄여 brand-refs/NN.jpg 로 같이 올린다.
+
+     저장되는 곳 (Claude가 검토 결과를 읽는 곳)
+       notes/beat-<번호>  {verdict: "ok"|"fix", round, picks: [키], note, at}
+       notes/general      {note, at}
+       review/round-<차수> {round, at, general, total, checked, fixes, beats: {<번호>: {title, verdict, picks, pickNames, note}}}
+     Claude가 답을 남기려면 notes/beat-<번호>에 reply 필드를 쓴다(페이지에 'Claude:'로 보인다). -->
+<style>
+.rk-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 0; margin-bottom: 14px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.rk-top strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+.rk-meter { width: 130px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 8px; }
+.rk-meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.rk-chip { font: inherit; font-size: 13px; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.rk-chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+body.rk-only-open article.beat[data-verdict] { display: none; }
+
+.rk { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rk-verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rk-verdict button { font: inherit; font-size: 15px; font-weight: 700; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 0; cursor: pointer; }
+.rk-verdict button:hover { border-color: var(--fg); }
+.rk-verdict button[aria-pressed="true"][data-v="ok"] { background: var(--mark); border-color: var(--mark); color: var(--mark-ink); }
+.rk-verdict button[aria-pressed="true"][data-v="fix"] { background: var(--edit); border-color: var(--edit); color: #fff; }
+article.beat[data-verdict="ok"] { box-shadow: 0 0 0 2px var(--mark); }
+article.beat[data-verdict="fix"] { box-shadow: 0 0 0 2px var(--edit); }
+
+.rk-fold { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; font: inherit; font-size: 14px; font-weight: 600; color: var(--fg);
+  background: var(--tag-bg); border: 0; border-radius: 10px; padding: 10px 12px; cursor: pointer; text-align: left; }
+.rk-fold small { font-weight: 400; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rk-panel { display: flex; flex-direction: column; gap: 12px; }
+.rk-panel[hidden], .rk-reply[hidden] { display: none; }
+.rk-panel h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.rk-card, .rk-pill { position: relative; font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); cursor: pointer; text-align: left; }
+.rk-card { display: flex; flex-direction: column; gap: 3px; padding: 5px; border-radius: 10px; }
+.rk-card img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; background: #000; display: block; }
+.rk-card b { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); }
+.rk-card span { font-size: 12px; font-weight: 600; line-height: 1.3; }
+.rk-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rk-pill { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 6px 12px; }
+.rk-card:hover, .rk-pill:hover { border-color: var(--fg); }
+.rk-card[aria-pressed="true"], .rk-pill[aria-pressed="true"] { border-color: var(--edit); box-shadow: 0 0 0 2px var(--edit); }
+.rk-pill[aria-pressed="true"] { background: var(--edit); color: #fff; }
+.rk-now { font-size: 10px; font-weight: 700; background: var(--mark); color: var(--mark-ink); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.rk-card .rk-now { position: absolute; top: 9px; left: 9px; margin: 0; }
+
+.rk textarea, .rk-end textarea { width: 100%; min-height: 58px; resize: vertical; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 1.45;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.rk :focus-visible, .rk-end :focus-visible, .rk-top :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rk-state { font-size: 12px; color: var(--muted); min-height: 18px; }
+.rk-reply { font-size: 14px; background: var(--tag-bg); border-radius: 10px; padding: 8px 12px; }
+.rk-end { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.rk-end h2 { margin: 0; font-size: 21px; }
+.rk-end p { margin: 0; font-size: 14px; color: var(--muted); }
+.rk-send { align-self: flex-start; font: inherit; font-size: 14px; font-weight: 700; color: var(--bg); background: var(--fg); border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+.rk-send:disabled { opacity: .5; cursor: default; }
+.rk-result { font-size: 14px; color: var(--accent); min-height: 20px; }
+</style>
+<script>
+(() => {
+  // 고를 수 있는 브랜드 요소. kind "screen"은 썸네일 카드(여러 개 선택), 나머지는 알약 버튼(묶음마다 하나).
+  // 화면·모션 요소는 브랜드 시트에서 확정될 때마다 추가한다. 예: { kind: "screen", key: "01", name: "머리 위 자막", img: "brand-refs/01.jpg" }
+  const ELEMENTS = [
+    { kind: "sfx", key: "s-", name: "효과음 줄이기" }, { kind: "sfx", key: "s+", name: "효과음 더 넣기" },
+    { kind: "sfx", key: "sx", name: "다른 소리로" }, { kind: "sfx", key: "s0", name: "효과음 모두 빼기" },
+    { kind: "tempo", key: "t+", name: "쉼 조금 늘리기" }, { kind: "tempo", key: "t-", name: "쉼 더 줄이기" },
+  ];
+  const KINDS = [
+    { kind: "screen", title: "화면·모션 (여러 개 선택 가능)" }, { kind: "zoom", title: "줌" },
+    { kind: "sfx", title: "효과음" }, { kind: "tempo", title: "컷 템포" },
+  ].filter((k) => ELEMENTS.some((e) => e.kind === k.kind));
+  const byKey = Object.fromEntries(ELEMENTS.map((e) => [e.key, e]));
+  const nameOf = (k) => (byKey[k] ? (byKey[k].kind === "screen" ? `${k} ${byKey[k].name}` : byKey[k].name) : k);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const now = () => new Date().toISOString();
+
+  const list = document.querySelector(".beats");
+  if (!list) return;
+  const ROUND = Number(list.dataset.round || 1);
+
+  // ---- 화면 만들기
+  const beats = [...list.querySelectorAll("article.beat")].map((el) => {
+    const n = (el.querySelector(".bnum")?.textContent || "").trim();
+    const title = (el.querySelector("h2, h3")?.textContent || `구간 ${n}`).trim();
+    const current = (el.dataset.current || "").split(/\s+/).filter(Boolean);
+    const nowTag = (k) => (current.includes(k) ? '<span class="rk-now">현재</span>' : "");
+    const panel = KINDS.map(({ kind, title: t }) => {
+      const items = ELEMENTS.filter((e) => e.kind === kind);
+      const body = kind === "screen"
+        ? `<div class="rk-cards">${items.map((e) => `<button type="button" class="rk-card" data-key="${esc(e.key)}" aria-pressed="false">${nowTag(e.key)}<img src="${esc(e.img || "")}" alt="" loading="lazy"><b>${esc(e.key)}</b><span>${esc(e.name)}</span></button>`).join("")}</div>`
+        : `<div class="rk-pills">${items.map((e) => `<button type="button" class="rk-pill" data-key="${esc(e.key)}" aria-pressed="false">${esc(e.name)}${nowTag(e.key)}</button>`).join("")}</div>`;
+      return `<div><h4>${esc(t)}</h4>${body}</div>`;
+    }).join("");
+    const box = document.createElement("div");
+    box.className = "rk";
+    box.innerHTML = `
+      <div class="rk-verdict" role="group" aria-label="${esc(n)}번 구간">
+        <button type="button" data-v="ok" aria-pressed="false">확정</button>
+        <button type="button" data-v="fix" aria-pressed="false">수정</button>
+      </div>
+      ${KINDS.length ? `<button type="button" class="rk-fold" aria-expanded="false"><span>브랜드 요소로 고르기</span><small>선택 없음</small></button>
+      <div class="rk-panel" hidden>${panel}</div>` : ""}
+      <textarea aria-label="${esc(n)}번 구간 메모" placeholder="연결 중..." disabled></textarea>
+      <div class="rk-state" aria-live="polite"></div>
+      <div class="rk-reply" hidden></div>`;
+    (el.querySelector(".info") || el).appendChild(box);
+    const fold = box.querySelector(".rk-fold");
+    fold?.addEventListener("click", () => {
+      const open = fold.getAttribute("aria-expanded") !== "true";
+      fold.setAttribute("aria-expanded", String(open));
+      box.querySelector(".rk-panel").hidden = !open;
+    });
+    return { n, title, el, box, fold, note: box.querySelector("textarea"), state: box.querySelector(".rk-state"),
+             reply: box.querySelector(".rk-reply"), verdict: null, picks: [], saved: false, queue: Promise.resolve(), typing: 0 };
+  });
+
+  const top = document.createElement("div");
+  top.className = "rk-top";
+  top.innerHTML = `<span><strong id="rk-done">0</strong> / ${beats.length} 검토 · ${ROUND}차<span class="rk-meter"><span id="rk-bar"></span></span></span>
+    <button type="button" class="rk-chip" id="rk-filter" aria-pressed="false">남은 구간만 보기</button>`;
+  list.before(top);
+  const end = document.createElement("section");
+  end.className = "rk-end";
+  end.innerHTML = `<h2>다 보셨나요?</h2>
+    <p>영상 전체 의견을 적어 주세요. 전체 느낌, 템포, 빠진 것, 이 페이지가 불편한 점까지.</p>
+    <textarea id="rk-general" aria-label="전체 의견" placeholder="연결 중..." disabled></textarea>
+    <button type="button" class="rk-send" id="rk-send" disabled>검토 보내기</button>
+    <div class="rk-result" id="rk-result" aria-live="polite"></div>
+    <p>누르고 쓰는 내용은 바로 저장됩니다. 다 보시고 '검토 보내기'를 누른 뒤 채팅에 "완료"라고 적어 주세요.</p>`;
+  list.after(end);
+  const general = end.querySelector("#rk-general"), send = end.querySelector("#rk-send"), result = end.querySelector("#rk-result");
+  top.querySelector("#rk-filter").addEventListener("click", (ev) => {
+    const on = ev.currentTarget.getAttribute("aria-pressed") !== "true";
+    ev.currentTarget.setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle("rk-only-open", on);
+  });
+
+  function draw(b) {
+    if (b.verdict) b.el.dataset.verdict = b.verdict; else delete b.el.dataset.verdict;
+    b.box.querySelectorAll(".rk-verdict button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === b.verdict)));
+    b.box.querySelectorAll("[data-key]").forEach((x) => x.setAttribute("aria-pressed", String(b.picks.includes(x.dataset.key))));
+    if (b.fold) b.fold.querySelector("small").textContent = b.picks.length ? b.picks.map(nameOf).join(", ") : "선택 없음";
+    const done = beats.filter((x) => x.verdict).length;
+    top.querySelector("#rk-done").textContent = done;
+    top.querySelector("#rk-bar").style.width = `${(100 * done) / Math.max(1, beats.length)}%`;
+  }
+  function readOnly(msg) {
+    beats.forEach((b) => { b.note.placeholder = msg; b.box.querySelectorAll(".rk-verdict button, [data-key]").forEach((x) => (x.disabled = true)); });
+    general.placeholder = msg;
+  }
+
+  // ---- 저장 연결
+  (async () => {
+    const db = await (window.claude?.use?.("db") ?? null);
+    if (!db) return readOnly("claude.ai에 로그인한 상태로 열어야 검토할 수 있습니다.");
+    const user = await (window.claude?.use?.("user") ?? null);
+    if (user && (await user.can("data.write")) === false) return readOnly("보기 전용 페이지입니다.");
+    const notes = db.collection("notes");
+
+    const save = (b, fields) => {
+      b.queue = b.queue.then(async () => {
+        const ref = notes.doc(`beat-${b.n}`);
+        const body = { ...fields, round: ROUND, at: now() };
+        if (b.saved) await ref.update(body); else { await ref.set(body); b.saved = true; }
+        b.state.textContent = "저장됨";
+      }).catch(() => { b.state.textContent = "저장되지 않았습니다. 연결을 확인하고 다시 해 주세요."; });
+    };
+    const markFix = (b) => { if (b.verdict !== "fix") { b.verdict = "fix"; return { verdict: "fix" }; } return {}; };
+
+    beats.forEach((b) => {
+      b.note.disabled = false;
+      b.note.placeholder = "고를 수 없는 건 여기에 (예: 목록을 더 빨리)";
+      b.box.querySelectorAll(".rk-verdict button").forEach((btn) => btn.addEventListener("click", () => {
+        b.verdict = b.verdict === btn.dataset.v ? null : btn.dataset.v;
+        draw(b); save(b, { verdict: b.verdict });
+      }));
+      b.box.querySelectorAll("[data-key]").forEach((btn) => btn.addEventListener("click", () => {
+        const e = byKey[btn.dataset.key];
+        if (b.picks.includes(e.key)) b.picks = b.picks.filter((k) => k !== e.key);
+        else b.picks = e.kind === "screen" ? [...b.picks, e.key] : [...b.picks.filter((k) => byKey[k]?.kind !== e.kind), e.key];
+        const extra = b.picks.length ? markFix(b) : {};
+        draw(b); save(b, { picks: b.picks, ...extra });
+      }));
+      const flush = () => { clearTimeout(b.typing); b.typing = 0; save(b, { note: b.note.value.trim() }); };
+      b.note.addEventListener("input", () => {
+        if (b.note.value.trim()) { const extra = markFix(b); if (extra.verdict) { draw(b); save(b, extra); } }
+        b.state.textContent = "입력 중...";
+        clearTimeout(b.typing); b.typing = setTimeout(flush, 900);
+      });
+      b.note.addEventListener("blur", () => { if (b.typing) flush(); });
+    });
+
+    let generalSaved = false, generalTimer = 0, generalQueue = Promise.resolve();
+    general.disabled = false; send.disabled = false;
+    general.placeholder = "예: 전체적으로 템포가 급하다, 효과음이 크다";
+    general.addEventListener("input", () => {
+      clearTimeout(generalTimer);
+      generalTimer = setTimeout(() => {
+        generalQueue = generalQueue.then(async () => {
+          const ref = notes.doc("general"), body = { note: general.value.trim(), at: now() };
+          if (generalSaved) await ref.update(body); else { await ref.set(body); generalSaved = true; }
+        }).catch(() => {});
+      }, 900);
+    });
+
+    notes.onSnapshot((snap) => {
+      snap.docs.forEach((d) => {
+        const v = d.data() || {};
+        if (d.id === "general") { generalSaved = true; if (document.activeElement !== general && !general.value) general.value = v.note || ""; return; }
+        const b = beats.find((x) => `beat-${x.n}` === d.id);
+        if (!b) return;
+        b.saved = true;
+        const same = v.round === ROUND;     // 판정과 선택은 그 차수에서만 유효하다
+        b.verdict = same && (v.verdict === "ok" || v.verdict === "fix") ? v.verdict : null;
+        b.picks = same && Array.isArray(v.picks) ? v.picks.filter((k) => byKey[k]) : [];
+        if (document.activeElement !== b.note && !b.typing) b.note.value = v.note || "";
+        b.reply.hidden = !v.reply;
+        if (v.reply) { b.reply.textContent = ""; const who = document.createElement("b"); who.textContent = "Claude: "; b.reply.append(who, String(v.reply)); }
+        draw(b);
+      });
+    }, () => readOnly("지금은 검토할 수 없습니다. 새로고침해 주세요."));
+
+    send.addEventListener("click", async () => {
+      const out = {};
+      beats.forEach((b) => {
+        const note = b.note.value.trim();
+        if (b.verdict || note || b.picks.length) out[b.n] = { title: b.title, verdict: b.verdict, picks: b.picks, pickNames: b.picks.map(nameOf), note };
+      });
+      const checked = beats.filter((b) => b.verdict).length;
+      const fixes = beats.filter((b) => b.verdict === "fix").length;
+      send.disabled = true; result.textContent = "보내는 중...";
+      try {
+        await db.doc(`review/round-${ROUND}`).set({ round: ROUND, at: now(), general: general.value.trim(), total: beats.length, checked, fixes, beats: out });
+        result.textContent = `보냈습니다: ${beats.length}개 중 ${checked}개 검토, 수정 ${fixes}개. 채팅에 "완료"라고 적어 주세요.`;
+      } catch (_) { result.textContent = "보내지 못했습니다. 연결을 확인하고 다시 눌러 주세요."; }
+      finally { send.disabled = false; }
+    });
+  })();
+})();
+</script>
