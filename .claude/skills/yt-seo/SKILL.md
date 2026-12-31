@@ -24,8 +24,8 @@ description: >-
 5. **Check:**
 
    ```bash
-   python3 ~/.claude/skills/yt-seo/seocheck.py description description.txt --length 12:48 --words "main phrase, second phrase"
-   python3 ~/.claude/skills/yt-seo/seocheck.py tags tags.txt
+   python3 "${CLAUDE_SKILL_DIR}/seocheck.py" description description.txt --length 12:48 --words "main phrase, second phrase"
+   python3 "${CLAUDE_SKILL_DIR}/seocheck.py" tags tags.txt
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-seo/seocheck.py' 2>/dev/null | head -1`.)

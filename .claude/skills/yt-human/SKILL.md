@@ -11,8 +11,8 @@ description: >-
 # Humanize
 
 ```bash
-python3 ~/.claude/skills/yt-human/humanizer.py clean draft.txt -o clean.txt
-python3 ~/.claude/skills/yt-human/humanizer.py score draft.txt clean.txt
+python3 "${CLAUDE_SKILL_DIR}/humanizer.py" clean draft.txt -o clean.txt
+python3 "${CLAUDE_SKILL_DIR}/humanizer.py" score draft.txt clean.txt
 ```
 
 (Plugin or project install: `find ~/.claude . -path '*yt-human/humanizer.py' 2>/dev/null | head -1`.)

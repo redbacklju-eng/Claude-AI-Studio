@@ -15,7 +15,7 @@ Needs ffmpeg (`ffmpeg -version`). If it's missing, say how to install it
 1. **Frames.** Ask for the video file, then:
 
    ```bash
-   python3 ~/.claude/skills/yt-thumb/thumbs.py frames video.mp4 --count 12 --out frames
+   python3 "${CLAUDE_SKILL_DIR}/thumbs.py" frames video.mp4 --count 12 --out frames
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-thumb/thumbs.py' 2>/dev/null | head -1`.)
@@ -27,7 +27,7 @@ Needs ffmpeg (`ffmpeg -version`). If it's missing, say how to install it
 3. **Make them:**
 
    ```bash
-   python3 ~/.claude/skills/yt-thumb/thumbs.py make frames/frame-02m14s.jpg "IT ACTUALLY WORKED" -o thumb-a.jpg
+   python3 "${CLAUDE_SKILL_DIR}/thumbs.py" make frames/frame-02m14s.jpg "IT ACTUALLY WORKED" -o thumb-a.jpg
    ```
 
    `--side right` puts the words on the right, `--color "#FFFFFF"` changes
@@ -36,7 +36,7 @@ Needs ffmpeg (`ffmpeg -version`). If it's missing, say how to install it
 4. **Check** and hand over:
 
    ```bash
-   python3 ~/.claude/skills/yt-thumb/thumbs.py check thumb-a.jpg thumb-b.jpg thumb-c.jpg
+   python3 "${CLAUDE_SKILL_DIR}/thumbs.py" check thumb-a.jpg thumb-b.jpg thumb-c.jpg
    ```
 
    Tell the user: in YouTube Studio, open the video, **Thumbnail**, then

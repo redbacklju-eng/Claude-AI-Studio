@@ -36,7 +36,7 @@ rewatch: the drops still count the same way.
 4. **Find the seconds:**
 
    ```bash
-   python3 ~/.claude/skills/yt-retention/retention.py drops curve.txt --srt transcript.srt
+   python3 "${CLAUDE_SKILL_DIR}/retention.py" drops curve.txt --srt transcript.srt
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-retention/retention.py' 2>/dev/null | head -1`.)
@@ -48,7 +48,7 @@ rewatch: the drops still count the same way.
 6. **Write it down** for the next script:
 
    ```bash
-   python3 ~/.claude/skills/yt-retention/retention.py note "Video title" 0:42 "long intro before the first step" "start on the first step, intro after"
+   python3 "${CLAUDE_SKILL_DIR}/retention.py" note "Video title" 0:42 "long intro before the first step" "start on the first step, intro after"
    ```
 
 ## Then

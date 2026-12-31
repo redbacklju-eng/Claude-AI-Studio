@@ -18,7 +18,7 @@ Needs ffmpeg (`ffmpeg -version`). If it's missing, say how to install it
 2. **Read it with times:**
 
    ```bash
-   python3 ~/.claude/skills/yt-shorts/shorts.py lines talk.srt
+   python3 "${CLAUDE_SKILL_DIR}/shorts.py" lines talk.srt
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-shorts/shorts.py' 2>/dev/null | head -1`.)
@@ -31,7 +31,7 @@ Needs ffmpeg (`ffmpeg -version`). If it's missing, say how to install it
 4. **Cut them:**
 
    ```bash
-   python3 ~/.claude/skills/yt-shorts/shorts.py cut long.mp4 --start 4:12 --end 4:58 -o short-1.mp4 --srt talk.srt
+   python3 "${CLAUDE_SKILL_DIR}/shorts.py" cut long.mp4 --start 4:12 --end 4:58 -o short-1.mp4 --srt talk.srt
    ```
 
    If the speaker isn't in the middle of the frame, set `--x` (0 is the
