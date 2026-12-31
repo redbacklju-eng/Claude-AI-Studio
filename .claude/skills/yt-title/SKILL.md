@@ -14,7 +14,7 @@ description: >-
 2. Look at the thirty formulas:
 
    ```bash
-   python3 ~/.claude/skills/yt-title/titlecheck.py formulas
+   python3 "${CLAUDE_SKILL_DIR}/titlecheck.py" formulas
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-title/titlecheck.py' 2>/dev/null | head -1`.)
@@ -25,7 +25,7 @@ description: >-
 4. Check them:
 
    ```bash
-   python3 ~/.claude/skills/yt-title/titlecheck.py check titles.txt
+   python3 "${CLAUDE_SKILL_DIR}/titlecheck.py" check titles.txt
    ```
 
    Rewrite any title it flags, until all ten pass.

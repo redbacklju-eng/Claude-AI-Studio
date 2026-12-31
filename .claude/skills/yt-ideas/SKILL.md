@@ -22,7 +22,7 @@ description: >-
 3. **Rank** every video against its own channel's usual views:
 
    ```bash
-   python3 ~/.claude/skills/yt-ideas/outliers.py videos.tsv --top 10 --md ideas.md
+   python3 "${CLAUDE_SKILL_DIR}/outliers.py" videos.tsv --top 10 --md ideas.md
    ```
 
    (Plugin or project install: `find ~/.claude . -path '*yt-ideas/outliers.py' 2>/dev/null | head -1`.)
